@@ -17,14 +17,34 @@ button{cursor:pointer;color:black;border:3px outset white;font-size:20px}#go{bac
 <div class=ads><button class=ad><b>🐀</b>LOCAL RAT MAKES $8,000 / DAY<u>SEE HOW »</u></button><button class="ad blue">YOUR RAM IS EMPTY!<b>💾</b>+128 GB<u>REFILL NOW</u></button></div>
 <article><section><i class=palm>🌴</i><i class="palm right">🌴</i><h1>GTA <span>VI</span></h1><mark>PC • ULTRA DELUXE</mark></section>
 <small>★★★★★ &nbsp; 5.9 / 5 &nbsp; | &nbsp; 100% REAL &nbsp; | &nbsp; 24 GB</small>
-<button id=go>⬇ DOWNLOAD FREE ⬇</button><p id=spec>FULL VERSION • 8K • RUNS ON WINDOWS XP</p>
-<div id=progress hidden><div id=bar><div id=fill></div></div><div id=status role=status></div><p id=reveal hidden><a href="#1999">▶ PLAY THE 1999 EDITION</a></p></div>
+<button id=go>⬇ DOWNLOAD FREE ⬇<span style="display:block;font: bold 16px monospace">500 MB/s</span></button><p id=spec>FULL VERSION • 8K • RUNS ON WINDOWS XP</p>
+<div id=progress hidden><button id=turbo>⚡ TURBO • Skip ahead</button><div id=bar><div id=fill></div></div><div id=status role=status></div><p id=reveal hidden><a href="#1999">▶ PLAY THE 1999 EDITION</a></p></div>
 </article>
 <div class=ads><button class="ad pink">HOT GPUs IN YOUR AREA<b>🔥</b>2 KM AWAY<u>CHAT NOW</u></button><button class="ad mint">CONGRATS!<b>🏆</b>YOU ARE VISITOR #3<u>CLAIM PRIZE</u></button></div>
 </main>
 <footer>💬 COMMENTS (3)<div><b>xX_Sniper420_Xx</b> · 2 min ago &nbsp; OMG IT WORKS BRO 😭</div><div><b>real_developer</b> · 5 min ago &nbsp; please delete this my boss is coming</div><div><b>fridge_gamer</b> · 9 min ago &nbsp; getting 3 fps on my samsung fridge. smooth</div><div id=legal>Fan parody • Simulated download and ads • No files transferred • Unaffiliated with Rockstar Games</div></footer>
 <div id=pop hidden><div>⚠ SYSTEM MESSAGE <button id=closeAd aria-label=Close>✕</button></div><span id=msg></span></div>
+<button hidden id=sound style="position:fixed;left:8px;top:58px;z-index:20;background:#180f29;color:#fff;font:bold 13px monospace;padding:7px">Mute</button>
 <script>
+let ac,master,radio;
+function startAudio(){
+ if(ac)return;
+ try{
+ ac=new AudioContext();ac.resume();master=ac.createGain();master.connect(ac.destination);
+ radio=ac.createGain();radio.gain.value=.38;radio.connect(master);
+ el('sound').hidden=false;
+ el('sound').onclick=()=>{ac.resume();master.gain.value=1-master.gain.value;el('sound').textContent=master.gain.value?'Mute':'Sound on';el('sound').blur()};
+ for(const name of ['neon','call']){
+ const track=ac.createBufferSource();
+ fetch(name+'.mp3').then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(data=>{
+ track.buffer=data;
+ if(name==='neon'){track.loop=true;track.connect(radio);track.start()}
+ else {track.connect(master);window.playCall=()=>track.start();if(window.callStart){let offset=(performance.now()-window.callStart)/1000;if(offset<data.duration)track.start(0,offset)}}
+ }).catch(()=>{});
+ }
+ }catch{}
+}
+
 const el=id=>document.getElementById(id);
 function popup(s){el('msg').textContent=s;el('pop').hidden=false}
 el('closeAd').onclick=()=>el('pop').hidden=true;
@@ -32,14 +52,16 @@ const welcome=setTimeout(()=>popup('🎁 You won a free loading screen!'),1350);
 document.querySelectorAll('.ad').forEach((a,i)=>a.onclick=()=>{clearTimeout(welcome);popup(['He sells tiny courses to other rats.','RAM refilled with 128 GB of air.','GPU is typing… “I need space.”','Your prize is another pop-up.'][i])});
 el('go').onclick=()=>{
 clearTimeout(welcome);el('go').hidden=el('spec').hidden=el('pop').hidden=true;el('progress').hidden=false;
+startAudio();
 let n=0;
+el('turbo').onclick=()=>{n=98;el('turbo').disabled=true};
 const timer=setInterval(()=>{
 n++;el('fill').style.width=n+'%';
-el('status').textContent=n+'% • '+(n<35?'Extracting Miami…':n<70?'Installing traffic jams…':'Rendering individual flip-flops…');
+el('status').textContent=n+'% • '+(n*.24).toFixed(2)+' / 24 GB • 500 MB/s • '+(n<35?'Extracting Miami…':n<70?'Installing traffic jams…':'Rendering individual flip-flops…');
 if(n===40)popup('⚠ Graphics card detected. Unfortunately.');
-if(n===99){clearInterval(timer);el('pop').hidden=true;el('status').textContent='99% • Graphics automatically adjusted to 1999.';el('reveal').hidden=false;
+if(n===99){clearInterval(timer);el("turbo").hidden=true;el('pop').hidden=true;el('status').textContent='99% • Graphics automatically adjusted to 1999.';el('reveal').hidden=false;
 setTimeout(()=>{location.replace('#1999');drive()},850)}
-},75)};
+},480)};
 </script><style>
 #city{position:fixed;inset:0;background:#191829;touch-action:none;user-select:none;z-index:10;font:bold 16px monospace}
 canvas{width:100%;height:100%;image-rendering:pixelated}
@@ -49,7 +71,7 @@ canvas{width:100%;height:100%;image-rendering:pixelated}
 #pad button{background:#191630bc;color:white;width:58px;height:58px;touch-action:none}
 @media(pointer:coarse),(max-width:700px){#pad{display:flex}#keys{font-size:11px}}
 </style>
-<div id=city hidden><canvas id=map></canvas><div id=hud></div><div id=keys>VICE BUDGET • WASD / arrows • Grab cash, dodge cops</div><div id=pad><div><button data-k=a>◀</button><button data-k=d>▶</button></div><div><button data-k=s>▼</button><button data-k=w>▲</button></div></div></div>
+<div id=city hidden><canvas id=map></canvas><div id=callout style="position:absolute;top:100px;left:50%;transform:translateX(-50%);width:min(94%,520px);background:#170d26ed;padding:9px;border-left:5px solid hotpink;pointer-events:none"><b style="color:#ff82cd">☎ ROXY</b> <span id=words></span></div><div id=hud></div><div id=keys>VICE BUDGET • WASD / arrows • Grab cash, dodge cops</div><div id=pad><div><button data-k=a>◀</button><button data-k=d>▶</button></div><div><button data-k=s>▼</button><button data-k=w>▲</button></div></div></div>
 <script>
 function drive(){
 if(!el('city').hidden)return;
@@ -86,6 +108,12 @@ box(-7,-12,18,30,'#17142399');box(-9,-15,18,30,'#171423');box(-8,-14,16,28,color
 for(let k of [-7,3]){box(k,-14,4,3,'#fffaac');box(k,12,4,2,'#f11')}
 if(cop){box(-8,-2,8,4,Math.sin(t*20)>0?'red':'white');box(0,-2,8,4,Math.sin(t*20)>0?'white':'#07f')}
 g.restore()}
+if(radio)radio.gain.value=.12;
+window.callStart=performance.now();window.playCall?.();
+const lines=["Jason, forget the bank. We have eleven minutes before the mall closes.","Take me shoe shopping.","Then get matching nails for me and the dog.","Pick up my emergency glitter.","And steal a pink convertible. My iced latte needs a cup holder."];
+const tasks=['Buy heels','Book dog manicures','Collect glitter','Get the pink convertible'];
+const began=performance.now();
+let stops=0,previous='';
 let x=-18,y=0,a=0,v=88,t=0,last=performance.now(),money=0,busted=0,px=0,py=260,tx=-18,ty=-S;
 const nearest=q=>Math.round(q/S)*S,road=q=>Math.abs(q-nearest(q))<35;
 function frame(now){
@@ -96,7 +124,7 @@ v=Math.max(-85,Math.min(168,v+dt*((key.w||key.arrowup)?125:(key.s||key.arrowdown
 let X=x+Math.sin(a)*v*dt,Y=y-Math.cos(a)*v*dt;
 if(road(X)||road(y))x=X;
 if(road(x)||road(Y))y=Y;
-if(Math.hypot(tx-x,ty-y)<30){money+=500;tx=nearest(x);ty=nearest(y);if(money%2000===500)tx+=S;else if(money%2000===1000)ty+=S;else if(money%2000===1500)tx-=S;else ty-=S}
+if(Math.hypot(tx-x,ty-y)<30){money+=500;stops++;tx=nearest(x);ty=nearest(y);if(money%2000===500)tx+=S;else if(money%2000===1000)ty+=S;else if(money%2000===1500)tx-=S;else ty-=S}
 let dx=x-px,dy=y-py,step=dt*Math.min(115,58+money/160);
 let horiz=Math.abs(dx)>Math.abs(dy);
 if(px!==nearest(px))horiz=true;else if(py!==nearest(py))horiz=false;
@@ -108,6 +136,9 @@ for(let i=Math.floor((x-c.width/2)/S)-1;i<=(x+c.width/2)/S+1;i++)for(let j=Math.
 box(tx-11,ty-10,22,20,'#113629');box(tx-9,ty-8,18,16,'#9bff54');g.fillStyle='#173e29';g.font='bold 15px monospace';g.fillText('$',tx-4,ty+5);
 car(px,py,angle,'white',true);car(x,y,a,'#ff396e');g.restore();
 g.save();g.translate(c.width/2,c.height/2);g.rotate(Math.atan2(ty-y,tx-x));g.fillStyle='#adff42';g.beginPath();g.moveTo(44,0);g.lineTo(32,-6);g.lineTo(32,6);g.fill();g.restore();
+const sec=(now-began)/1000;
+const line=sec<18.5?lines[sec<5.4?0:sec<7.3?1:sec<10.8?2:sec<13.2?3:4]:stops<4?'★ '+(stops+1)+'/4 • '+tasks[stops]+' • Follow the green arrow':'✓ Shopping complete! Lose the cops.';
+if(line!==previous){el('words').textContent=previous=line;if(sec>=18.5&&radio)radio.gain.setTargetAtTime(.38,ac.currentTime,.5)}
 el('hud').textContent=t<busted?'BUSTED • CASH SEIZED':'$'+money+'   |   '+Math.round(Math.abs(v))+' KM/H   |   ★ '+(1+Math.min(4,Math.floor(money/1000)));
 requestAnimationFrame(frame)}
 requestAnimationFrame(frame)}
