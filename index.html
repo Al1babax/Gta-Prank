@@ -17,7 +17,7 @@ button{cursor:pointer;color:black;border:3px outset white;font-size:20px}#go{bac
 <div class=ads><button class=ad><b>🐀</b>LOCAL RAT MAKES $8,000 / DAY<u>SEE HOW »</u></button><button class="ad blue">YOUR RAM IS EMPTY!<b>💾</b>+128 GB<u>REFILL NOW</u></button></div>
 <article><section><i class=palm>🌴</i><i class="palm right">🌴</i><h1>GTA <span>VI</span></h1><mark>PC • ULTRA DELUXE</mark></section>
 <small>★★★★★ &nbsp; 5.9 / 5 &nbsp; | &nbsp; 100% REAL &nbsp; | &nbsp; 24 GB</small>
-<button id=go>⬇ DOWNLOAD FREE ⬇<span style="display:block;font: bold 16px monospace">400 MB/s • 60 SEC</span></button><p id=spec>FULL VERSION • 8K • RUNS ON WINDOWS XP</p>
+<button id=go>⬇ DOWNLOAD FREE ⬇<span style="display:block;font: bold 16px monospace">400 MB/s • 60 SEC</span></button><p id=spec><b style="color:#ffdc47">MINIMUM REQUIREMENTS</b><br>Pentium II 233 MHz • GeForce 256 • 64 MB RAM<br>Windows XP • 56k modem • 16,667 floppy disks<br><b style="color:#bcff00">8K ULTRA • 60 FRAMES PER HOUR</b></p>
 <div id=progress hidden><div id=bar><div id=fill></div></div><div id=status role=status></div><p id=reveal hidden><a href="#1999">▶ PLAY THE 1999 EDITION</a></p></div>
 
 <div id=extras><button id=boost>⚡ BUY MORE Mbps • 5× SPEED</button>
@@ -98,7 +98,7 @@ function update(){
  const n=Math.min(99,Math.floor(elapsed/600));
  el('fill').style.width=n+'%';
  el('status').textContent=n+'% • '+(elapsed/2500).toFixed(2)+' / 24 GB • '+(speed*400)+' MB/s • '+Math.ceil((60000-elapsed)/(1000*speed))+'s left • '+(n<35?'Extracting Miami…':n<70?'Installing traffic jams…':'Rendering individual flip-flops…');
- if(n>=40&&!shown){shown=true;if(!pay.open)popup('⚠ Graphics card detected. Unfortunately.')}
+ if(n>=40&&!shown){shown=true;if(!pay.open)popup('⚠ GeForce 256 detected. Your next frame is due in 59 seconds.')}
  if(elapsed>=60000-600*speed)launch()
 }
 el('go').onclick=()=>{
