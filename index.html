@@ -59,7 +59,7 @@ function startAudio(){
  el('sound').onclick=()=>{ac.resume();master.gain.value=1-master.gain.value;el('sound').textContent=master.gain.value?'Mute':'Sound on';el('sound').blur()};
  for(const name of ['neon','call']){
  const track=ac.createBufferSource();
- fetch(name+'.mp3').then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(data=>{
+ fetch(name+'.mp3'+(name==='call'?'?v=3ec21439':'')).then(r=>r.arrayBuffer()).then(buf=>ac.decodeAudioData(buf)).then(data=>{
  track.buffer=data;
  if(name==='neon'){track.loop=true;track.connect(radio);track.start()}
  else {track.connect(master);window.playCall=()=>track.start();if(window.callStart){let offset=(performance.now()-window.callStart)/1000;if(offset<data.duration)track.start(0,offset)}}
