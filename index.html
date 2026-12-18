@@ -21,7 +21,7 @@ button{cursor:pointer;color:black;border:3px outset white;font-size:20px}#go{bac
 <div id=progress hidden><div id=bar><div id=fill></div></div><div id=status role=status></div><p id=reveal hidden><a href="#1999">▶ PLAY THE 1999 EDITION</a></p></div>
 
 <div id=extras><button id=boost>⚡ BUY MORE Mbps • 5× SPEED</button>
-<button id=skip>DEBUG • Skip download ▶</button></div>
+</div>
 <dialog id=pay aria-labelledby=checkout>
 <button id=cancel aria-label="Close checkout">×</button>
 <h2 id=checkout>⚡ SPEED DEALER</h2>
@@ -33,7 +33,6 @@ button{cursor:pointer;color:black;border:3px outset white;font-size:20px}#go{bac
 <style>
 #extras{padding:5px 10px 14px}#boost,#confirm{background:#ffcf24;font:bold 16px Arial;padding:10px;width:95%;box-shadow:3px 4px #aa226b}
 #boost:disabled{background:aqua;color:#17233a}
-#skip{display:block;margin:14px auto 0;background:#181423;color:#eee;font:bold 13px monospace;border:1px dashed #b19cc7;padding:7px}
 #pay{width:min(360px,94vw);background:#18142a;color:white;border:3px solid #65ffff;padding:18px;box-shadow:7px 7px #ff2880}
 #pay::backdrop{background:#060317cf}#pay h2{color:#ffdc36;margin:8px 0 16px}#cancel{float:right}
 .plastic{background:linear-gradient(125deg,#3349bc,#811b99,#ef286f);text-align:left;padding:17px;border-radius:12px;margin:14px 0;font:15px/1.9 monospace;box-shadow:0 6px 0 #090a13}
@@ -105,8 +104,6 @@ el('go').onclick=()=>{
  clearTimeout(welcome);el('go').hidden=el('spec').hidden=el('pop').hidden=true;el('progress').hidden=false;
  startAudio();lastTick=performance.now();timer=setInterval(update,100);update()
 };
-// Temporary test shortcut
-el('skip').onclick=()=>{clearTimeout(welcome);startAudio();clearInterval(timer);finished=true;el('pop').hidden=true;location.replace('#1999');drive()};
 </script><style>
 #city{position:fixed;inset:0;background:#191829;touch-action:none;user-select:none;z-index:10;font:bold 16px monospace}
 canvas{width:100%;height:100%;image-rendering:pixelated}
