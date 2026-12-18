@@ -186,11 +186,11 @@ box(tx-11,ty-10,22,20,'#113629');box(tx-9,ty-8,18,16,'#9bff54');g.fillStyle='#17
 car(px,py,angle,'white',true);car(x,y,a,'#ff396e');g.restore();
 g.save();g.translate(c.width/2,c.height/2);g.rotate(Math.atan2(ty-y,tx-x));g.fillStyle='#adff42';g.beginPath();g.moveTo(44,0);g.lineTo(32,-6);g.lineTo(32,6);g.fill();g.restore();
 const sec=(now-began)/1000;
-const line=sec<18.5?lines[sec<5.4?0:sec<7.3?1:sec<10.8?2:sec<13.2?3:4]:sec<24.5?'Roxy, we have three cops on our tail. Can the dog at least pick a color?':stops<4?'★ '+(stops+1)+'/4 • '+tasks[stops]+' • Follow the green arrow':'✓ Shopping complete! Lose the cops.';
+const line=sec<18.5?lines[sec<5.4?0:sec<7.3?1:sec<10.8?2:sec<13.2?3:4]:sec<24.5?'Lucia, we have three cops on our tail. Can the dog at least pick a color?':stops<4?'★ '+(stops+1)+'/4 • '+tasks[stops]+' • Follow the green arrow':'✓ Shopping complete! Lose the cops.';
 if(line!==previous){
 const driver=sec>=18.5&&sec<24.5;
 el('face').innerHTML=sec<24.5?portrait(driver):'';
-el('speaker').textContent=driver?'☎ JASON':sec<18.5?'☎ ROXY':'MISSION';
+el('speaker').textContent=driver?'☎ JASON':sec<18.5?'☎ LUCIA':'MISSION';
 el('words').textContent=previous=line;if(sec>=24.5&&radio)radio.gain.setTargetAtTime(.38,ac.currentTime,.5)}
 el('hud').textContent=t<busted?'BUSTED • CASH SEIZED':'$'+money+'   |   '+Math.round(Math.abs(v))+' KM/H   |   ★ '+(1+Math.min(4,Math.floor(money/1000)));
 requestAnimationFrame(frame)}
